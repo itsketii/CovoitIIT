@@ -1,4 +1,6 @@
 from django.core.validators import MinValueValidator
+from django.core.exceptions import ValidationError
+from django.db.models import Sum
 from .validators import valider_telephone
 from django.db import models
 
@@ -19,3 +21,17 @@ class Reservation(DefaultStandardModel):
 
     def __str__(self):
         return f"{self.passager} - Places : {self.places}"
+
+    def clean(self):
+        super().clean()
+
+        if self.trajet_id and self.places:
+            deja_prises = self.trajet.reservations.exclude(pk=self.pk).aggregate(
+                total=Sum("places")
+            )["total"] or 0
+            restantes = self.trajet.places - deja_prises
+
+            if self.places > restantes:
+                raise ValidationError(
+                    {"places": f"Il ne reste que {restantes} place(s) sur ce trajet."}
+                )
