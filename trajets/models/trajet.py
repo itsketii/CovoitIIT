@@ -1,4 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 from .validators import valider_telephone
 from django.db import models
 
@@ -24,3 +26,18 @@ class Trajet(DefaultStandardModel):
 
     def __str__(self):
         return f"{self.depart} → {self.arrivee} ({self.conducteur})"
+
+    def clean(self):
+        super().clean()
+        erreurs = {}
+
+        # R1 : l'arrivée est différente du départ
+        if self.depart_id and self.arrivee_id and self.depart_id == self.arrivee_id:
+            erreurs["arrivee"] = "La commune d’arrivée doit être différente du départ."
+
+        # R2 : le départ est dans le futur
+        if self.date_depart and self.date_depart <= timezone.now():
+            erreurs["date_depart"] = "Le départ doit être dans le futur."
+
+        if erreurs:
+            raise ValidationError(erreurs)
