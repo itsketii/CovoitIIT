@@ -1,5 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.core.exceptions import ValidationError
+from django.db.models import Sum
+from django.urls import reverse
 from django.utils import timezone
 from .validators import valider_telephone
 from django.db import models
@@ -41,3 +43,19 @@ class Trajet(DefaultStandardModel):
 
         if erreurs:
             raise ValidationError(erreurs)
+
+    @property
+    def places_reservees(self):
+        total = self.reservations.aggregate(total=Sum("places"))["total"]
+        return total or 0
+
+    @property
+    def places_restantes(self):
+        return self.places - self.places_reservees
+
+    @property
+    def complet(self):
+        return self.places_restantes <= 0
+
+    def get_absolute_url(self):
+        return reverse("trajet_detail", kwargs={"pk": self.pk})
