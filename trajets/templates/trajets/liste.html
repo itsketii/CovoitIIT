@@ -1,0 +1,13 @@
+<h1>Trajets à venir</h1>
+<ul>
+  {% for trajet in trajets %}
+    <li>
+      {{ trajet.depart }} → {{ trajet.arrivee }},
+      {{ trajet.date_depart|date:"d/m/Y H:i" }},
+      {{ trajet.prix }} FCFA :
+      {% if trajet.complet %}Complet{% else %}{{ trajet.places_restantes }} place(s){% endif %}
+    </li>
+  {% empty %}
+    <li>Aucun trajet à venir.</li>
+  {% endfor %}
+</ul>
