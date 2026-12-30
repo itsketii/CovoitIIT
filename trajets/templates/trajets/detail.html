@@ -1,0 +1,17 @@
+<h1>{{ trajet.depart }} → {{ trajet.arrivee }}</h1>
+<p>Conducteur : {{ trajet.conducteur }} ({{ trajet.telephone }})</p>
+<p>Départ : {{ trajet.date_depart|date:"d/m/Y H:i" }}</p>
+<p>Prix : {{ trajet.prix }} FCFA par place</p>
+<p>{% if trajet.complet %}Complet{% else %}{{ trajet.places_restantes }} place(s) sur {{ trajet.places }}{% endif %}</p>
+{% if trajet.commentaire %}<p>{{ trajet.commentaire }}</p>{% endif %}
+
+<h2>Passagers</h2>
+<ul>
+  {% for reservation in passagers %}
+    <li>{{ reservation.passager }} : {{ reservation.places }} place(s)</li>
+  {% empty %}
+    <li>Aucun passager pour le moment.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'trajet_liste' %}">Retour à la liste</a>

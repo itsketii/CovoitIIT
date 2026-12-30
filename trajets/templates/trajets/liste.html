@@ -6,6 +6,7 @@
       {{ trajet.date_depart|date:"d/m/Y H:i" }},
       {{ trajet.prix }} FCFA :
       {% if trajet.complet %}Complet{% else %}{{ trajet.places_restantes }} place(s){% endif %}
+      <a href="{% url 'trajet_detail' trajet.pk %}">Voir</a>
     </li>
   {% empty %}
     <li>Aucun trajet à venir.</li>
