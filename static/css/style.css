@@ -72,3 +72,24 @@ textarea.form-control { height: 96px; }
 .infos dd { margin: 0; font-weight: 600; text-align: right; }
 .btn-outline-primary { border-color: #6d28d9; color: #6d28d9; }
 .btn-outline-primary:hover { background: #6d28d9; border-color: #6d28d9; color: #fff; }
+
+/* Barres des statistiques */
+.statistiques-progress { background-color: #e9ddff; border-radius: 999px; }
+
+.progress.statistiques-progress {
+  --bs-progress-bg: #e9ddff;
+  --bs-progress-bar-bg: #6d28d9;
+  --bs-progress-height: 0.75rem;
+  border-radius: 999px;
+}
+
+.progress.statistiques-progress .progress-bar {
+  background-color: #6d28d9;
+  background-image: linear-gradient(
+  90deg,
+  #4c1d95 0%,
+  #7c3aed 50%,
+  #c4b5fd 100%
+);
+  border-radius: 999px;
+}

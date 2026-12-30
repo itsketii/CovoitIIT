@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+  <h1 class="mb-4 text-center">Statistiques</h1>
+
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="verre p-4 h-100">
+        Trajets
+        <div class="display-6 fw-bold">{{ nb_trajets }}</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="verre p-4 h-100">
+        Prix moyen par place
+        <div class="display-6 fw-bold">{{ prix_moyen|floatformat:0 }} FCFA</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="verre p-4 h-100">
+        Places réservées
+        <div class="display-6 fw-bold">{{ places_reservees }}</div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="verre p-4 h-100">
+        Montant réservé
+        <div class="display-6 fw-bold">{{ montant }} FCFA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verre p-4">
+    <h2 class="h5 mb-4">Départs par commune</h2>
+
+    {% for commune in communes %}
+      <div class="mb-3">
+        <div class="d-flex justify-content-between">
+          <span>{{ commune.nom }}</span>
+          <strong>{{ commune.nb }}</strong>
+        </div>
+        <div class="progress statistiques-progress">
+          <div
+            class="progress-bar"
+            style="width: {% widthratio commune.nb communes.0.nb 100 %}%"
+          ></div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="mb-0">Aucun trajet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

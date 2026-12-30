@@ -3,7 +3,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from trajets.forms import RechercheForm, ReservationForm, TrajetForm
-from trajets.forms import ReservationForm, TrajetForm
 from trajets.models import Trajet
 
 
