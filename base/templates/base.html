@@ -11,21 +11,25 @@
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-encre">
-    <div class="container px-5">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'trajet_liste' %}">
-        <img src="{% static 'img/logo.svg' %}" alt="" width="40" height="40"> CovoitIIT
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="{% url 'trajet_liste' %}">Accueil</a></li>
-        </ul>
-      </div>
+  <header class="sticky-top pt-3">
+    <div class="container px-3 px-md-5">
+      <nav class="navbar navbar-expand-lg navbar-dark barre px-3">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'trajet_liste' %}">
+          <img src="{% static 'img/logo.svg' %}" alt="" width="40" height="40"> CovoitIIT
+        </a>
+        <button class="navbar-toggler burger collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link {% if request.resolver_match.url_name == 'trajet_liste' %}active{% endif %}" href="{% url 'trajet_liste' %}">Accueil</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main class="container px-5 py-5 flex-grow-1">
     {% for message in messages %}
