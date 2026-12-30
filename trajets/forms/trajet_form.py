@@ -22,6 +22,7 @@ class TrajetForm(forms.ModelForm):
             ),
             "prix": forms.NumberInput(attrs={"step": "100"}),
         }
+        labels = {"telephone": "Téléphone", "depart": "Départ", "arrivee": "Arrivée", "date_depart": "Date de départ"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

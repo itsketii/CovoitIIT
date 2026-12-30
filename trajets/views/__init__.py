@@ -1,1 +1,1 @@
-from .trajet_views import trajet_detail, trajet_liste, trajet_nouveau
+from .trajet_views import trajet_detail, trajet_liste, trajet_nouveau, trajet_modifier

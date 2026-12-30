@@ -31,3 +31,16 @@ def trajet_nouveau(request):
     else:
         form = TrajetForm()
     return render(request, "trajets/formulaire.html", {"form": form})
+
+
+def trajet_modifier(request, pk):
+    trajet = get_object_or_404(Trajet, pk=pk)
+    if request.method == "POST":
+        form = TrajetForm(request.POST, instance=trajet)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Le trajet est modifié.")
+            return redirect(trajet)
+    else:
+        form = TrajetForm(instance=trajet)
+    return render(request, "trajets/formulaire.html", {"form": form})
