@@ -4,16 +4,28 @@
 
 {% block contenu %}
   <h1 class="mb-4">{{ trajet.depart }} → {{ trajet.arrivee }}</h1>
+
   <div class="row g-4">
     <div class="col-lg-6">
       <div class="verre p-4">
         <p>Conducteur : <strong>{{ trajet.conducteur }}</strong> ({{ trajet.telephone }})</p>
         <p>Départ : {{ trajet.date_depart|date:"d/m/Y H:i" }}</p>
         <p>Prix : {{ trajet.prix }} FCFA par place</p>
-        <p>{% if trajet.complet %}<span class="badge badge-complet">Complet</span>{% else %}{{ trajet.places_restantes }} place(s) sur {{ trajet.places }}{% endif %}</p>
+        <p>
+          {% if trajet.complet %}
+            <span class="badge badge-complet">Complet</span>
+          {% else %}
+            {{ trajet.places_restantes }} place(s) sur {{ trajet.places }}
+          {% endif %}
+        </p>
         {% if trajet.commentaire %}<p>{{ trajet.commentaire }}</p>{% endif %}
+
+        <div class="d-flex justify-content-end mt-3">
+          <a class="btn btn-primary" href="{% url 'trajet_modifier' trajet.pk %}">Modifier</a>
+        </div>
       </div>
     </div>
+
     <div class="col-lg-6">
       <div class="verre p-4">
         <h2 class="h4">Passagers</h2>
@@ -27,5 +39,10 @@
       </div>
     </div>
   </div>
-  <p class="mt-4"><a class="btn-retour" href="{% url 'trajet_liste' %}"><span>←</span> Retour à la liste</a></p>
+
+  <p class="mt-4">
+    <a class="btn-retour" href="{% url 'trajet_liste' %}">
+      <span>←</span> Retour à la liste
+    </a>
+  </p>
 {% endblock %}
