@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titre %}Trajets à venir · CovoitIIT{% endblock %}
+
+{% block contenu %}
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-6">
+      <h1 class="display-5 fw-bolder">Partagez la route entre les communes d’Abidjan</h1>
+      <p class="lead">Trouvez un trajet et réservez votre place.</p>
+    </div>
+    <div class="col-lg-6">
+      <img class="img-fluid" src="{% static 'img/voitures.svg' %}" alt="Deux voitures allant d’un point A vers un point B">
+    </div>
+  </div>
+
+  <h2 class="mb-4">Trajets à venir</h2>
+  <div class="row g-4">
+    {% for trajet in trajets %}
+      <div class="col-md-6 col-lg-4">
+        <div class="verre h-100 p-4">
+          {% if trajet.complet %}
+            <span class="badge badge-complet">Complet</span>
+          {% else %}
+            <span class="badge badge-places">{{ trajet.places_restantes }} place(s)</span>
+          {% endif %}
+          <h3 class="h5 mt-3">{{ trajet.depart }} → {{ trajet.arrivee }}</h3>
+          <p class="mb-2">{{ trajet.date_depart|date:"d/m/Y H:i" }} · {{ trajet.conducteur }}</p>
+          <p class="fw-bold">{{ trajet.prix }} FCFA</p>
+          <a class="btn btn-primary" href="{% url 'trajet_detail' trajet.pk %}">Voir le trajet</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>Aucun trajet à venir.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
