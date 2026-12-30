@@ -14,6 +14,21 @@
     </div>
   </div>
 
+  <form method="get" class="verre p-4 mb-5">
+  <div class="row g-3 align-items-end">
+    {% for champ in form %}
+      <div class="col-sm-6 col-lg">
+        <label class="form-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+        {{ champ }}
+      </div>
+    {% endfor %}
+    <div class="col-12 col-lg-auto">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+      <a class="btn btn-outline-primary ms-2" href="{% url 'trajet_liste' %}">Réinitialiser</a>
+    </div>
+  </div>
+  </form>
+
   <h2 class="mb-4">Trajets à venir</h2>
   <div class="row g-4">
     {% for trajet in trajets %}
