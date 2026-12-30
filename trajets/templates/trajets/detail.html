@@ -3,33 +3,69 @@
 {% block titre %}{{ trajet.depart }} → {{ trajet.arrivee }} · CovoitIIT{% endblock %}
 
 {% block contenu %}
+  <p><a class="btn-retour" href="{% url 'trajet_liste' %}"><span>←</span> Retour à la liste</a></p>
   <h1 class="mb-4">{{ trajet.depart }} → {{ trajet.arrivee }}</h1>
 
-  <div class="row g-4">
-    <div class="col-lg-6">
-      <div class="verre p-4">
-        <p>Conducteur : <strong>{{ trajet.conducteur }}</strong> ({{ trajet.telephone }})</p>
-        <p>Départ : {{ trajet.date_depart|date:"d/m/Y H:i" }}</p>
-        <p>Prix : {{ trajet.prix }} FCFA par place</p>
-        <p>
-          {% if trajet.complet %}
-            <span class="badge badge-complet">Complet</span>
-          {% else %}
-            {{ trajet.places_restantes }} place(s) sur {{ trajet.places }}
-          {% endif %}
-        </p>
-        {% if trajet.commentaire %}<p>{{ trajet.commentaire }}</p>{% endif %}
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-5">
+      <div class="verre p-4 h-100">
+        {% if trajet.complet %}
+          <span class="badge badge-complet">Complet</span>
+        {% else %}
+          <span class="badge badge-places">{{ trajet.places_restantes }} place(s) sur {{ trajet.places }}</span>
+        {% endif %}
 
-        <div class="d-flex justify-content-end mt-3">
-          <a class="btn btn-primary" href="{% url 'trajet_modifier' trajet.pk %}">Modifier</a>
+        <dl class="infos mt-3">
+          <dt>Conducteur</dt>
+          <dd>{{ trajet.conducteur }}</dd>
+          <dt>Téléphone</dt>
+          <dd>{{ trajet.telephone }}</dd>
+          <dt>Départ</dt>
+          <dd>{{ trajet.date_depart|date:"d/m/Y H:i" }}</dd>
+          <dt>Prix par place</dt>
+          <dd>{{ trajet.prix }} FCFA</dd>
+        </dl>
+
+        {% if trajet.commentaire %}
+          <p>{{ trajet.commentaire }}</p>
+        {% endif %}
+
+        <div class="text-end">
+          <a class="btn btn-outline-primary" href="{% url 'trajet_modifier' trajet.pk %}">Modifier</a>
         </div>
       </div>
     </div>
 
-    <div class="col-lg-6">
+    <div class="col-lg-7">
+      {% if not trajet.complet %}
+        <div class="verre p-4 h-100">
+          <h2 class="h4 mb-3">Réserver</h2>
+          <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="row g-3">
+              {% for champ in form %}
+                <div class="{% if champ.name == 'passager' %}col-12{% elif champ.name == 'telephone' %}col-sm-8{% else %}col-sm-4{% endif %}">
+                  <label class="form-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+                  {{ champ }}
+                  <div class="text-danger small">{{ champ.errors }}</div>
+                </div>
+              {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-4">Réserver</button>
+          </form>
+        </div>
+      {% else %}
+        <div class="verre p-4 h-100 text-center">Ce trajet est complet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4 mt-0">
+    <div class="col-lg-5">
       <div class="verre p-4">
-        <h2 class="h4">Passagers</h2>
-        <ul>
+        <h2 class="h5">Passagers</h2>
+        <ul class="mb-0">
           {% for reservation in passagers %}
             <li>{{ reservation.passager }} : {{ reservation.places }} place(s)</li>
           {% empty %}
@@ -39,10 +75,4 @@
       </div>
     </div>
   </div>
-
-  <p class="mt-4">
-    <a class="btn-retour" href="{% url 'trajet_liste' %}">
-      <span>←</span> Retour à la liste
-    </a>
-  </p>
 {% endblock %}

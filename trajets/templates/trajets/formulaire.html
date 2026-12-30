@@ -1,19 +1,23 @@
 {% extends "base.html" %}
 
 {% block contenu %}
-  <div class="verre p-4 mx-auto" style="max-width: 640px">
-    <h1 class="h3 mb-4">{% if form.instance.pk %}Modifier le trajet{% else %}Proposer un trajet{% endif %}</h1>
+  <div class="verre p-4 p-md-5 mx-auto" style="max-width: 760px">
+    <h1 class="h3 mb-4 text-center">{% if form.instance.pk %}Modifier le trajet{% else %}Proposer un trajet{% endif %}</h1>
     <form method="post">
       {% csrf_token %}
       {{ form.non_field_errors }}
-      {% for champ in form %}
-        <div class="mb-3">
-          <label class="form-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
-          {{ champ }}
-          <div class="text-danger small">{{ champ.errors }}</div>
-        </div>
-      {% endfor %}
-      <button type="submit" class="btn btn-primary">{% if form.instance.pk %}Enregistrer{% else %}Publier{% endif %}</button>
+      <div class="row g-3">
+        {% for champ in form %}
+          <div class="{% if champ.name == 'commentaire' %}col-12{% elif champ.name == 'date_depart' or champ.name == 'places' or champ.name == 'prix' %}col-md-4{% else %}col-md-6{% endif %}">
+            <label class="form-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+            {{ champ }}
+            <div class="text-danger small">{{ champ.errors }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary px-5">{% if form.instance.pk %}Enregistrer{% else %}Publier{% endif %}</button>
+      </div>
     </form>
   </div>
 {% endblock %}
