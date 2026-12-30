@@ -1,24 +1,36 @@
-from django.shortcuts import render
-from django.utils import timezone
 from django.contrib import messages
-from trajets.forms import TrajetForm
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
-
+from trajets.forms import ReservationForm, TrajetForm
 from trajets.models import Trajet
-from django.shortcuts import get_object_or_404, render, redirect
 
 
 def trajet_liste(request):
-    trajets = Trajet.objects.filter(
-        date_depart__gte=timezone.now()
-    ).select_related("depart", "arrivee")
+    trajets = Trajet.objects.filter(date_depart__gte=timezone.now()).select_related(
+        "depart", "arrivee"
+    )
     return render(request, "trajets/liste.html", {"trajets": trajets})
 
 
 def trajet_detail(request, pk):
     trajet = get_object_or_404(Trajet, pk=pk)
+
+    if request.method == "POST":
+        form = ReservationForm(trajet, request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Votre réservation est enregistrée.")
+            return redirect(trajet)
+    else:
+        form = ReservationForm(trajet)
+
     passagers = trajet.reservations.all()
-    return render(request, "trajets/detail.html", {"trajet": trajet, "passagers": passagers})
+    return render(
+        request,
+        "trajets/detail.html",
+        {"trajet": trajet, "passagers": passagers, "form": form},
+    )
 
 
 def trajet_nouveau(request):

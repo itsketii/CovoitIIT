@@ -61,3 +61,14 @@ a { color: #6d28d9; }
 @keyframes apparition { from { opacity: 0; translate: 0 16px; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* formulaires et fiche du trajet */
+.form-label { font-weight: 600; font-size: .9rem; }
+.form-control { border-radius: 14px; border-color: #d8ccfa; padding: .65rem .9rem; }
+.form-control:focus { border-color: #6d28d9; box-shadow: 0 0 0 .2rem rgba(109, 40, 217, .18); }
+textarea.form-control { height: 96px; }
+.infos { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+.infos dt { font-weight: 400; color: #5d4a79; }
+.infos dd { margin: 0; font-weight: 600; text-align: right; }
+.btn-outline-primary { border-color: #6d28d9; color: #6d28d9; }
+.btn-outline-primary:hover { background: #6d28d9; border-color: #6d28d9; color: #fff; }
