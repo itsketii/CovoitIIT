@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
+from trajets.forms import RechercheForm, ReservationForm, TrajetForm
 from trajets.forms import ReservationForm, TrajetForm
 from trajets.models import Trajet
 
@@ -10,7 +11,25 @@ def trajet_liste(request):
     trajets = Trajet.objects.filter(date_depart__gte=timezone.now()).select_related(
         "depart", "arrivee"
     )
-    return render(request, "trajets/liste.html", {"trajets": trajets})
+
+    form = RechercheForm(request.GET or None)
+    if form.is_valid():
+        criteres = form.cleaned_data
+
+        if criteres["depart"]:
+            trajets = trajets.filter(depart=criteres["depart"])
+        if criteres["arrivee"]:
+            trajets = trajets.filter(arrivee=criteres["arrivee"])
+        if criteres["date"]:
+            trajets = trajets.filter(date_depart__date=criteres["date"])
+        if criteres["prix_max"] is not None:
+            trajets = trajets.filter(prix__lte=criteres["prix_max"])
+
+    return render(
+        request,
+        "trajets/liste.html",
+        {"trajets": trajets, "form": form},
+    )
 
 
 def trajet_detail(request, pk):
