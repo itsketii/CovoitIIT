@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block titre %}Inscription · CovoitIIT{% endblock %}
+
+{% block contenu %}
+  <div class="verre form-auth p-4 p-md-5 mx-auto">
+    <nav class="onglets droite" aria-label="Connexion ou inscription">
+      <a href="{% url 'connexion' %}">Connexion</a>
+      <a href="{% url 'inscription' %}" class="actif">Inscription</a>
+    </nav>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label class="form-label" for="{{ form.username.id_for_label }}">
+        Nom d’utilisateur
+      </label>
+      {{ form.username }}
+      <div class="erreur">{{ form.username.errors }}</div>
+
+      <label class="form-label" for="{{ form.password1.id_for_label }}">
+        Mot de passe
+      </label>
+      <div class="password-field">
+        {{ form.password1 }}
+        <label class="password-toggle">
+          <input
+            type="checkbox"
+            data-toggle-password="id_password1"
+            data-toggle-group="inscription"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            title="Afficher ou masquer les deux mots de passe"
+            aria-label="Afficher ou masquer les deux mots de passe"
+          >
+          <span class="visually-hidden">Afficher les deux mots de passe</span>
+        </label>
+      </div>
+      <div class="erreur">{{ form.password1.errors }}</div>
+
+      <label class="form-label" for="{{ form.password2.id_for_label }}">
+        Confirmation du mot de passe
+      </label>
+      <div class="password-field">
+        {{ form.password2 }}
+        <label class="password-toggle">
+          <input
+            type="checkbox"
+            data-toggle-password="id_password2"
+            data-toggle-group="inscription"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            title="Afficher ou masquer les deux mots de passe"
+            aria-label="Afficher ou masquer les deux mots de passe"
+          >
+          <span class="visually-hidden">Afficher les deux mots de passe</span>
+        </label>
+      </div>
+      <div class="erreur">{{ form.password2.errors }}</div>
+
+      <div class="form-text mb-3">
+        {{ form.password1.help_text|safe }}
+        {{ form.password2.help_text }}
+      </div>
+
+      <div class="erreur">{{ form.non_field_errors }}</div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Créer mon compte
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-toggle-password]').forEach((toggle) => {
+      toggle.addEventListener('change', () => {
+        const passwordField = document.getElementById(toggle.getAttribute('data-toggle-password'));
+        passwordField.type = toggle.checked ? 'text' : 'password';
+      });
+    });
+  </script>
+{% endblock %}
