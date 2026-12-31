@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+  <div class="verre p-5 mx-auto text-center" style="max-width: 520px">
+    <h1 class="h4">Annuler la réservation ?</h1>
+    <p>{{ reservation.passager }} : {{ reservation.places }} place(s), {{ reservation.trajet.depart }} → {{ reservation.trajet.arrivee }}</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Oui, annuler</button>
+      <a class="btn btn-outline-primary" href="{% url 'trajet_detail' reservation.trajet.pk %}">Non, revenir</a>
+    </form>
+  </div>
+{% endblock %}
