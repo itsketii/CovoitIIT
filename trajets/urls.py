@@ -7,5 +7,6 @@ urlpatterns = [
     path("trajet/<int:pk>/", views.trajet_detail, name="trajet_detail"),
     path("trajet/nouveau/", views.trajet_nouveau, name="trajet_nouveau"),
     path("trajet/<int:pk>/modifier/", views.trajet_modifier, name="trajet_modifier"),
-    path("statistiques/", views.statistiques, name="statistiques")
+    path("statistiques/", views.statistiques, name="statistiques"),
+    path("reservation/<int:pk>/annuler/", views.reservation_annuler, name="reservation_annuler"),
 ]

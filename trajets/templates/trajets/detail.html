@@ -67,7 +67,13 @@
         <h2 class="h5">Passagers</h2>
         <ul class="mb-0">
           {% for reservation in passagers %}
-            <li>{{ reservation.passager }} : {{ reservation.places }} place(s)</li>
+            <li class="d-flex align-items-center justify-content-between gap-3 mb-2">
+              <span>{{ reservation.passager }} : {{ reservation.places }} place(s)</span>
+              <a class="btn btn-sm btn-outline-danger"
+                 href="{% url 'reservation_annuler' reservation.pk %}">
+                Annuler
+              </a>
+            </li>
           {% empty %}
             <li>Aucun passager pour le moment.</li>
           {% endfor %}
