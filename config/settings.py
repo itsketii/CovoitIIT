@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'base.apps.BaseConfig',
     'trajets.apps.TrajetsConfig',
+    'comptes.apps.ComptesConfig',
 ]
 
 MIDDLEWARE = [
@@ -99,6 +100,12 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+
+
+# Authentication redirects
+LOGIN_REDIRECT_URL = "trajet_liste"
+LOGOUT_REDIRECT_URL = "trajet_liste"
 
 
 # Internationalization

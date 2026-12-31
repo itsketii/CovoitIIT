@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block titre %}Connexion · CovoitIIT{% endblock %}
+
+{% block contenu %}
+  <div class="verre form-auth p-4 p-md-5 mx-auto">
+    <nav class="onglets gauche" aria-label="Connexion ou inscription">
+      <a href="{% url 'connexion' %}" class="actif">Connexion</a>
+      <a href="{% url 'inscription' %}">Inscription</a>
+    </nav>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label class="form-label" for="{{ form.username.id_for_label }}">
+        Nom d’utilisateur
+      </label>
+      {{ form.username }}
+      <div class="erreur">{{ form.username.errors }}</div>
+
+      <label class="form-label" for="{{ form.password.id_for_label }}">
+        Mot de passe
+      </label>
+
+      <div class="password-field">
+        {{ form.password }}
+        <label class="password-toggle">
+          <input
+            type="checkbox"
+            data-toggle-password="id_password"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            title="Afficher ou masquer le mot de passe"
+            aria-label="Afficher ou masquer le mot de passe"
+          >
+          <span class="visually-hidden">Afficher le mot de passe</span>
+        </label>
+      </div>
+
+      <div class="erreur">{{ form.password.errors }}</div>
+      <div class="erreur">{{ form.non_field_errors }}</div>
+
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <button type="submit" class="btn btn-primary w-100 mt-2">
+        Se connecter
+      </button>
+    </form>
+  </div>
+{% endblock %}
