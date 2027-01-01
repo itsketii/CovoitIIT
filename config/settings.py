@@ -106,6 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Authentication redirects
 LOGIN_REDIRECT_URL = "trajet_liste"
 LOGOUT_REDIRECT_URL = "trajet_liste"
+LOGIN_URL = "connexion"
 
 
 # Internationalization
