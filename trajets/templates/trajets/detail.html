@@ -30,9 +30,11 @@
           <p>{{ trajet.commentaire }}</p>
         {% endif %}
 
+        {% if trajet.proprietaire == user %} 
         <div class="text-end">
           <a class="btn btn-outline-primary" href="{% url 'trajet_modifier' trajet.pk %}">Modifier</a>
         </div>
+        {% endif %}
       </div>
     </div>
 
@@ -69,10 +71,12 @@
           {% for reservation in passagers %}
             <li class="d-flex align-items-center justify-content-between gap-3 mb-2">
               <span>{{ reservation.passager }} : {{ reservation.places }} place(s)</span>
-              <a class="btn btn-sm btn-outline-danger"
-                 href="{% url 'reservation_annuler' reservation.pk %}">
-                Annuler
-              </a>
+              {% if not reservation.utilisateur or reservation.utilisateur == user %}
+                <a class="btn btn-sm btn-outline-danger"
+                   href="{% url 'reservation_annuler' reservation.pk %}">
+                  Annuler
+                </a>
+              {% endif %}
             </li>
           {% empty %}
             <li>Aucun passager pour le moment.</li>

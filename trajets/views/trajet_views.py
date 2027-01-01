@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import get_object_or_404, redirect, render
+from django.core.exceptions import PermissionDenied
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.utils import timezone
@@ -42,7 +43,7 @@ def trajet_detail(request, pk):
         if not request.user.is_authenticated:
             return redirect_to_login(request.get_full_path())
 
-        form = ReservationForm(trajet, request.POST)
+        form = ReservationForm(trajet, request.POST, utilisateur=request.user)
         if form.is_valid():
             reservation = form.save(commit=False)
             reservation.utilisateur = request.user
@@ -78,6 +79,8 @@ def trajet_nouveau(request):
 @login_required
 def trajet_modifier(request, pk):
     trajet = get_object_or_404(Trajet, pk=pk)
+    if trajet.proprietaire != request.user:
+        raise PermissionDenied
     if request.method == "POST":
         form = TrajetForm(request.POST, instance=trajet)
         if form.is_valid():
@@ -87,3 +90,15 @@ def trajet_modifier(request, pk):
     else:
         form = TrajetForm(instance=trajet)
     return render(request, "trajets/formulaire.html", {"form": form})
+
+
+@login_required
+def mon_espace(request):
+    return render(
+        request,
+        "trajets/mon_espace.html",
+        {
+            "mes_trajets": request.user.trajets_publies.all(),
+            "mes_reservations": request.user.reservations_faites.select_related("trajet"),
+        },
+    )

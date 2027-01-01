@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block titre %}Mon espace · CovoitIIT{% endblock %}
+
+{% block contenu %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <p class="text-primary text-uppercase fw-bold small mb-2">Votre tableau de bord</p>
+    <h1 class="display-6 fw-bold mb-2">Mon espace</h1>
+    <p class="lead text-secondary mb-0">
+      Retrouvez vos trajets publiés et vos réservations.
+    </p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'trajet_nouveau' %}">
+    Proposer un trajet
+  </a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6">
+    <div class="verre p-3 p-lg-4 h-100">
+      <p class="text-secondary mb-1">Trajets publiés</p>
+      <p class="display-6 fw-bold mb-0">{{ mes_trajets|length }}</p>
+    </div>
+  </div>
+  <div class="col-sm-6">
+    <div class="verre p-3 p-lg-4 h-100">
+      <p class="text-secondary mb-1">Réservations faites</p>
+      <p class="display-6 fw-bold mb-0">{{ mes_reservations|length }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <section class="col-lg-6" aria-labelledby="titre-trajets">
+    <div class="verre p-4 h-100">
+      <h2 id="titre-trajets" class="h4 mb-4">Mes trajets publiés</h2>
+
+      {% for trajet in mes_trajets %}
+        <article class="bg-white bg-opacity-50 border border-white rounded-4 p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <p class="small text-secondary mb-1">
+                {{ trajet.date_depart|date:"d/m/Y à H:i" }}
+              </p>
+              <h3 class="h5 mb-2">
+                {{ trajet.depart }} → {{ trajet.arrivee }}
+              </h3>
+              <p class="mb-0">{{ trajet.prix }} FCFA par place</p>
+            </div>
+            <a class="btn btn-outline-primary btn-sm flex-shrink-0"
+               href="{% url 'trajet_detail' trajet.pk %}">
+              Voir
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="text-center py-4">
+          <p class="text-secondary">Vous n’avez pas encore publié de trajet.</p>
+          <a class="btn btn-primary" href="{% url 'trajet_nouveau' %}">
+            Publier mon premier trajet
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="col-lg-6" aria-labelledby="titre-reservations">
+    <div class="verre p-4 h-100">
+      <h2 id="titre-reservations" class="h4 mb-4">Mes réservations</h2>
+
+      {% for reservation in mes_reservations %}
+        <article class="bg-white bg-opacity-50 border border-white rounded-4 p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <p class="small text-secondary mb-1">
+                {{ reservation.trajet.date_depart|date:"d/m/Y à H:i" }}
+              </p>
+              <h3 class="h5 mb-2">
+                {{ reservation.trajet.depart }} → {{ reservation.trajet.arrivee }}
+              </h3>
+              <p class="mb-0">
+                {{ reservation.places }} place(s)
+                · {{ reservation.trajet.prix }} FCFA par place
+              </p>
+            </div>
+            <a class="btn btn-outline-primary btn-sm flex-shrink-0"
+               href="{% url 'trajet_detail' reservation.trajet.pk %}">
+              Voir
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="text-center py-4">
+          <p class="text-secondary">Vous n’avez pas encore réservé de trajet.</p>
+          <a class="btn btn-outline-primary" href="{% url 'trajet_liste' %}">
+            Découvrir les trajets
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
