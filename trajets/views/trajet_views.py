@@ -1,5 +1,9 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.utils import timezone
 
 from trajets.forms import RechercheForm, ReservationForm, TrajetForm
@@ -35,9 +39,14 @@ def trajet_detail(request, pk):
     trajet = get_object_or_404(Trajet, pk=pk)
 
     if request.method == "POST":
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path())
+
         form = ReservationForm(trajet, request.POST)
         if form.is_valid():
-            form.save()
+            reservation = form.save(commit=False)
+            reservation.utilisateur = request.user
+            reservation.save()
             messages.success(request, "Votre réservation est enregistrée.")
             return redirect(trajet)
     else:
@@ -51,11 +60,14 @@ def trajet_detail(request, pk):
     )
 
 
+@login_required
 def trajet_nouveau(request):
     if request.method == "POST":
         form = TrajetForm(request.POST)
         if form.is_valid():
-            trajet = form.save()
+            trajet = form.save(commit=False)
+            trajet.proprietaire = request.user
+            trajet.save()
             messages.success(request, "Votre trajet est publié.")
             return redirect(trajet)
     else:
@@ -63,6 +75,7 @@ def trajet_nouveau(request):
     return render(request, "trajets/formulaire.html", {"form": form})
 
 
+@login_required
 def trajet_modifier(request, pk):
     trajet = get_object_or_404(Trajet, pk=pk)
     if request.method == "POST":

@@ -1,5 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.core.exceptions import ValidationError
+from django.conf import settings
 from django.db.models import Sum
 from django.urls import reverse
 from django.utils import timezone
@@ -10,18 +11,31 @@ from base.models import DefaultStandardModel
 from .commune import Commune
 
 
-
 class Trajet(DefaultStandardModel):
-    conducteur  = models.CharField(max_length=80)
-    telephone   = models.CharField(max_length=10, validators=[valider_telephone])
+    conducteur = models.CharField(max_length=80)
+    telephone = models.CharField(max_length=10, validators=[valider_telephone])
 
-    depart      = models.ForeignKey(Commune, on_delete=models.PROTECT, related_name="departs")
-    arrivee     = models.ForeignKey(Commune, on_delete=models.PROTECT, related_name="arrivees")
+    depart = models.ForeignKey(
+        Commune, on_delete=models.PROTECT, related_name="departs"
+    )
+    arrivee = models.ForeignKey(
+        Commune, on_delete=models.PROTECT, related_name="arrivees"
+    )
 
     date_depart = models.DateTimeField()
-    places      = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(6)])
-    prix        = models.PositiveIntegerField(validators=[MaxValueValidator(5000)])
-    commentaire = models.TextField(blank=True) 
+    places = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(6)]
+    )
+    prix = models.PositiveIntegerField(validators=[MaxValueValidator(5000)])
+    commentaire = models.TextField(blank=True)
+
+    proprietaire = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="trajets_publies",
+    )
 
     class Meta:
         ordering = ["date_depart"]
