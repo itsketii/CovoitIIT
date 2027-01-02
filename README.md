@@ -1,2 +1,2 @@
 # CovoitIIT
-Application de covoiturage Django
+Application de covoiturage Django.
